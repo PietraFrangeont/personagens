@@ -23,6 +23,26 @@ abstract class Personagem {
         return $dados;
     }
 
+    public function atacar(Personagem $alvo){
+
+        $ataque = rand(1 , 20) + $this->velocidade;
+
+        $defesa = rand(1,20) + $alvo->defesa ;
+
+        if($ataque > $defesa){
+
+            $alvo->vida -= $this->dano;
+
+            echo "\n\n" . $this->nome . "acertou " . $alvo->nome . "dando " . $this->dano . "de dano \n\n";
+        } else{
+
+            echo "\n\n " . $this->nome . " errou o ataque!!" ;
+
+        }
+    }
+
+    abstract function ataqueElemental(Personagem $alvo);
+
     //GETs e SETs
     public function getId(): int
     {
