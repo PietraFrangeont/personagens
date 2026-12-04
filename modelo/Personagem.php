@@ -1,6 +1,7 @@
 <?php
 
-abstract class Personagem {
+abstract class Personagem
+{
 
     //Atributos
     protected int $id;
@@ -15,33 +16,55 @@ abstract class Personagem {
     //Métodos
     public abstract function getTipo();
 
-    public function __toString() {
-        $dados = sprintf("%d|%s|%s|vel:%d|vida:%d|def:%d|dano:%d|vitorias:%d|derrotas:%d",
-                    $this->id, $this->getTipo(), $this->nome,
-                    $this->velocidade, $this->vida, $this->defesa,
-                    $this->dano, $this->vitorias, $this->derrotas);
+
+    public function __toString()
+    {
+        $dados = sprintf(
+            "%d | %s | %s | vel:%d | vida:%d | def:%d | dano:%d | vitorias:%d | derrotas:%d",
+            $this->id,
+            $this->getTipo(),
+            $this->nome,
+            $this->velocidade,
+            $this->vida,
+            $this->defesa,
+            $this->dano,
+            $this->vitorias,
+            $this->derrotas
+        );
         return $dados;
     }
 
-    public function atacar(Personagem $alvo){
+    public function atacar(Personagem $alvo)
+    {
 
-        $ataque = rand(1 , 20) + $this->velocidade;
 
-        $defesa = rand(1,20) + $alvo->defesa ;
 
-        if($ataque > $defesa){
+        $ataque = rand(1, 20) + $this->velocidade;
 
-            $alvo->vida -= $this->dano;
+        $defesa = rand(1, 20) + $alvo->getDefesa();
 
-            echo "\n\n" . $this->nome . "acertou " . $alvo->nome . "dando " . $this->dano . "de dano \n\n";
-        } else{
+        echo "\n" . $this->nome .  "usou ataque normal!";
 
-            echo "\n\n " . $this->nome . " errou o ataque!!" ;
+        sleep(2);
 
+        echo "\nataque: " . $ataque . "\n";
+
+        echo "\ndefesa: " . $defesa . "\n";
+
+        sleep(3);
+
+        if ($ataque > $defesa) {
+
+            $alvo->setVida($alvo->getVida() - $this->dano);
+
+            echo "\n\n" . $this->nome . "acertou " . $alvo->getNome() . "dando " . $this->dano . "de dano \n\n";
+        } else {
+
+            echo "\n\n " . $this->nome . " errou o ataque!!";
         }
     }
 
-    abstract function ataqueElemental(Personagem $alvo);
+    public abstract function ataqueElemental(Personagem $alvo);
 
     //GETs e SETs
     public function getId(): int
