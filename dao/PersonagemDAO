@@ -31,7 +31,7 @@ class PersonagemDAO
         );
     }
 
-    public function listar() : array
+    public function listar(): array
     {
         $sql = "SELECT * FROM personagem";
 
@@ -45,8 +45,9 @@ class PersonagemDAO
         return $personagens;
     }
 
-    public function buscarId($id){
-        $sql = "SELECT * FROM personagem WHERE   id = " . $id ;
+    public function buscarId($id)
+    {
+        $sql = "SELECT * FROM personagem WHERE   id = " . $id;
 
         $conexao = Conexao::getConexao();
         $stm = $conexao->prepare($sql);
@@ -54,7 +55,7 @@ class PersonagemDAO
 
         $dados = $stm->fetchAll();
 
-        if(count($dados) == 0){
+        if (count($dados) == 0) {
             return null;
         }
 
@@ -62,7 +63,8 @@ class PersonagemDAO
         return $personagens[0];
     }
 
-        public function excluir($id) {
+    public function excluir($id)
+    {
         $sql = "DELETE FROM personagem WHERE id = " . $id;
         $conn = Conexao::getConexao();
 
@@ -70,7 +72,7 @@ class PersonagemDAO
         $stm->execute();
     }
 
-    private function mapear(array $dados) : array
+    private function mapear(array $dados): array
     {
 
         $personagens = [];
