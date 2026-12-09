@@ -104,7 +104,7 @@ class PersonagemDAO
             switch ($tipo) {
 
                 case "agua":
-                    $personagem = new PersonagemAgua();
+                    $personagem = new PersonagemAgua("",0 , 0 , 0 , 0  );
 
                     $personagem->setId($d["id"]);
                     $personagem->setNome($d["nome"]);
@@ -120,7 +120,7 @@ class PersonagemDAO
                     break;
 
                 case "fogo":
-                    $personagem = new PersonagemFogo();
+                    $personagem = new PersonagemFogo("",0 , 0 , 0 , 0  );
 
                     $personagem->setId($d["id"]);
                     $personagem->setNome($d["nome"]);
@@ -136,7 +136,7 @@ class PersonagemDAO
                     break;
 
                 case "planta":
-                    $personagem = new PersonagemPlanta();
+                    $personagem = new PersonagemPlanta("",0 , 0 , 0 , 0  );
 
                     $personagem->setId($d["id"]);
                     $personagem->setNome($d["nome"]);
@@ -152,7 +152,7 @@ class PersonagemDAO
                     break;
 
                 case "luz":
-                    $personagem = new PersonagemLuz();
+                    $personagem = new PersonagemLuz("",0 , 0 , 0 , 0  );
 
                     $personagem->setId($d["id"]);
                     $personagem->setNome($d["nome"]);
@@ -168,7 +168,7 @@ class PersonagemDAO
                     break;
 
                 case "sombra":
-                    $personagem = new PersonagemSombra();
+                    $personagem = new PersonagemSombra("",0 , 0 , 0 , 0  );
 
                     $personagem->setId($d["id"]);
                     $personagem->setNome($d["nome"]);

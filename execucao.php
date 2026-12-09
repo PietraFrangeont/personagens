@@ -9,11 +9,10 @@ require_once "modelo/PersonagemPlanta.php";
 require_once "dao/PersonagemDAO.php";
 
 
-
 $personagemDAO = new PersonagemDAO();
 
 do {
-    echo "\n\n---nome do ngc----\n";
+    echo "\n\n--- persista seus personagens!!!----\n";
     echo "1- Criar personagem\n";
     echo "2- Listar\n";
     echo "3- Buscar\n";
@@ -36,11 +35,11 @@ do {
 
             $tipo = readline("Informe o tipo do personagem: ");
 
-            //protected string $nome; $velocidade;$vida;$defesa;dano;
+        
 
             switch ($tipo) {
                 case 1:
-                   $nome = readline("Informe o nome do personagem(max - 1000): ");
+                   $nome = readline("Informe o nome do personagem: ");
 
                     $velocidade = readline("Informe a velocidade do personagem(max - 1000): ");
                     if($velocidade > 1000){
@@ -79,7 +78,7 @@ do {
                 case 2:
 
 
-                    $nome = readline("Informe o nome do personagem(max - 1000): ");
+                    $nome = readline("Informe o nome do personagem: ");
 
                     $velocidade = readline("Informe a velocidade do personagem(max - 1000): ");
                     if($velocidade > 1000){
@@ -116,7 +115,7 @@ do {
                     break;
 
                 case 3:
-                   $nome = readline("Informe o nome do personagem(max - 1000): ");
+                   $nome = readline("Informe o nome do personagem: ");
 
                     $velocidade = readline("Informe a velocidade do personagem(max - 1000): ");
                     if($velocidade > 1000){
@@ -153,7 +152,7 @@ do {
                     break;
 
                 case 4:
-                    $nome = readline("Informe o nome do personagem(max - 1000): ");
+                    $nome = readline("Informe o nome do personagem: ");
 
                     $velocidade = readline("Informe a velocidade do personagem(max - 1000): ");
                     if($velocidade > 1000){
@@ -190,7 +189,7 @@ do {
                     break;
 
                 case 5:
-                    $nome = readline("Informe o nome do personagem(max - 1000): ");
+                    $nome = readline("Informe o nome do personagem: ");
 
                     $velocidade = readline("Informe a velocidade do personagem(max - 1000): ");
                     if($velocidade > 1000){
@@ -238,6 +237,12 @@ do {
             //listar personagens
 
             $personagens = $personagemDAO->listar();
+            if($personagens == null){
+                echo "\n não tem nenhum personagem para ser listado. \n";
+
+                break;
+            }
+
             foreach ($personagens as $p) {
                 echo "\n" . $p . "\n";
             }
@@ -264,13 +269,14 @@ do {
             $personagem = $personagemDAO->buscarId(($id));
 
             $personagem = $personagemDAO->buscarId($id);
-            if ($personagem != null) {
-
+            if($personagem != null) {
+              
                 $personagemDAO->excluir($id);
 
                 echo "Personagem excluído com sucesso!\n";
+            
             } else
-                echo "Personagem não econtrado!\n";
+                echo "Personagem não econtrado!\n"; 
 
             break;
 
@@ -282,13 +288,14 @@ do {
             $id = readline("Escolha o segundo personagem (id) : ");
             $p2 = $personagemDAO->buscarId($id);
 
-            if ($p1 == null or $p2 == null) {
+            if($p1 == null or $p2 == null){
                 echo "\n um id que não existe foi informado.\n";
                 break;
-            } elseif ($p1 == $p2) {
+            } elseif($p1 == $p2){
                 echo "\n um personagem não pode batalhar com ele mesmo.\n";
+                break;
             }
-
+            
             echo "\npersonagem 1 -> " . $p1 . "\n";
 
             echo "\npersonagem 2 -> " . $p2 . "\n";
@@ -297,10 +304,10 @@ do {
 
             $continuar = true;
 
-            do {
+            do{
 
                 echo " \nvida:\n";
-                echo "\n" . $p1->getNome() . ": " . $p1->getVida() .  "|" . "" . $p2->getNome() . ": " . $p2->getVida() . "\n";
+                echo "\n" . $p1->getNome() . ": " . $p1->getVida() .  "|" ."" . $p2->getNome() . ": " . $p2->getVida() . "\n";
 
                 sleep(3);
 
@@ -308,18 +315,18 @@ do {
 
                 sleep(2);
 
-                $ataque = rand(1, 10);
+                $ataque = rand(1 , 10);
 
-                if ($ataque >= 5) {
+                if($ataque >= 5){
                     $p1->atacar($p2);
-                } else {
+                } else{
                     $p1->ataqueElemental($p2);
                 }
 
-                if ($p2->getVida() <= 0) {
+                if($p2->getVida() <= 0){
 
                     echo "\n " . $p1->getNome() . " venceu a batalha!";
-                    $continuar = false;
+                    $continuar = false ;
 
                     $personagemDAO->adicionarVitoria($p1->getId());
                     $personagemDAO->adicionarDerrota($p2->getId());
@@ -331,24 +338,25 @@ do {
 
                 sleep(2);
 
-                $ataque = rand(1, 10);
+                $ataque = rand(1 , 10);
 
-                if ($ataque >= 5) {
+                if($ataque >= 5){
                     $p2->atacar($p1);
-                } else {
+                } else{
                     $p2->ataqueElemental($p1);
                 }
 
-                if ($p1->getVida() <= 0) {
+                if($p1->getVida() <= 0){
 
                     echo "\n " . $p2->getNome() . " venceu a batalha!";
-                    $continuar = false;
-                    $personagemDAO->adicionarVitoria($p2->getId());
+                    $continuar = false ;
+                     $personagemDAO->adicionarVitoria($p2->getId());
                     $personagemDAO->adicionarDerrota($p1->getId());
                     break;
                 }
                 sleep(2);
-            } while ($continuar);
+
+            } while($continuar);
             break;
 
         case 0:

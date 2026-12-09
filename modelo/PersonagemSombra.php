@@ -14,7 +14,7 @@ class PersonagemSombra extends Personagem {
 
         $defesa = rand(1,20) + $alvo->defesa ;
 
-        echo "\n" . $this->nome .  "usou ataque elemental!";
+        echo "\n" . $this->nome .  " usou ataque elemental!";
 
         sleep(2);
 
@@ -28,12 +28,12 @@ class PersonagemSombra extends Personagem {
             echo "\n\n " . $this->nome . " errou o ataque!!" ;
         }
          elseif($alvo->getTipo() != "luz"){
-             echo "\n\n" . $this->nome . "acertou um ataque elemental em " . $alvo->nome . "dando " . $this->dano . "de dano \n\n"; 
+             echo "\n\n" . $this->nome . " acertou um ataque elemental em " . $alvo->nome . " dando " . $this->dano . " de dano \n\n"; 
 
              $alvo->setVida($alvo->getVida() - $this->dano );
         }
         else{
-              echo "\n\n" . $this->nome . "acertou um ataque elemental em " . $alvo->nome . " e foi super efetivo!!! dando " . $this->dano * 2 . "de dano \n\n"; 
+              echo "\n\n" . $this->nome . " acertou um ataque elemental em " . $alvo->nome . " e foi super efetivo!!! dando " . $this->dano * 2 . " de dano \n\n"; 
 
               $alvo->setVida($alvo->getVida() - ($this->dano * 2) );
         }
