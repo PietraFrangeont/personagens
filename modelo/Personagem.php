@@ -16,6 +16,19 @@ abstract class Personagem
     //Métodos
     public abstract function getTipo();
 
+    public function __construct(
+    string $nome,
+    int $velocidade,
+    int $vida,
+    int $defesa,
+    int $dano
+) {
+    $this->nome = $nome;
+    $this->velocidade = $velocidade;
+    $this->vida = $vida;
+    $this->defesa = $defesa;
+    $this->dano = $dano;
+}
 
     public function __toString()
     {
