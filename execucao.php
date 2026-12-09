@@ -158,8 +158,6 @@ do {
 
             break;
 
-            break;
-
         case 5:
 
             $id = readline("Escolha o primeiro personagem (id) : ");
@@ -167,6 +165,13 @@ do {
 
             $id = readline("Escolha o segundo personagem (id) : ");
             $p2 = $personagemDAO->buscarId($id);
+
+            if($p1 == null or $p2 == null){
+                echo "\n um id que não existe foi informado.\n";
+                break;
+            } elseif($p1 == $p2){
+                echo "\n um personagem não pode batalhar com ele mesmo.\n";
+            }
             
             echo "\npersonagem 1 -> " . $p1 . "\n";
 
@@ -188,7 +193,45 @@ do {
                 sleep(2);
 
                 $ataque = rand(1 , 10);
-                if()
+
+                if($ataque >= 5){
+                    $p1->atacar($p2);
+                } else{
+                    $p1->ataqueElemental($p2);
+                }
+
+                if($p2->getVida() <= 0){
+
+                    echo "\n " . $p1->getNome() . " venceu a batalha!";
+                    $continuar = false ;
+
+                    $personagemDAO->adicionarVitoria($p1->getId());
+                    $personagemDAO->adicionarDerrota($p2->getId());
+                    break;
+                }
+                sleep(2);
+
+                echo "\nturno de " . $p2->getNome() . "\n";
+
+                sleep(2);
+
+                $ataque = rand(1 , 10);
+
+                if($ataque >= 5){
+                    $p2->atacar($p1);
+                } else{
+                    $p2->ataqueElemental($p1);
+                }
+
+                if($p1->getVida() <= 0){
+
+                    echo "\n " . $p2->getNome() . " venceu a batalha!";
+                    $continuar = false ;
+                     $personagemDAO->adicionarVitoria($p2->getId());
+                    $personagemDAO->adicionarDerrota($p1->getId());
+                    break;
+                }
+                sleep(2);
 
             } while($continuar);
             break;

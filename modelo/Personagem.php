@@ -57,7 +57,7 @@ abstract class Personagem
 
             $alvo->setVida($alvo->getVida() - $this->dano);
 
-            echo "\n\n" . $this->nome . "acertou " . $alvo->getNome() . "dando " . $this->dano . "de dano \n\n";
+            echo "\n\n" . $this->nome . " acertou " . $alvo->getNome() . " dando " . $this->dano . " de dano \n\n";
         } else {
 
             echo "\n\n " . $this->nome . " errou o ataque!!";
