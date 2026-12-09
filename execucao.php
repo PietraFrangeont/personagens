@@ -8,12 +8,7 @@ require_once "modelo/PersonagemSombra.php";
 require_once "modelo/PersonagemPlanta.php";
 require_once "dao/PersonagemDAO.php";
 
-/*  PHP Fatal error:  Uncaught Error: Typed property Personagem::$id must not be accessed before initialization in /home/aluno.lab/Downloads/personagens-main/modelo/Personagem.php:35
-Stack trace:
-#0 /home/aluno.lab/Downloads/personagens-main/execucao.php(118): Personagem->__toString()
-#1 {main}
-  thrown in /home/aluno.lab/Downloads/personagens-main/modelo/Personagem.php on line 35
-    } */
+
 
 $personagemDAO = new PersonagemDAO();
 
@@ -45,65 +40,187 @@ do {
 
             switch ($tipo) {
                 case 1:
-                    $personagem = new PersonagemAgua();
+                   $nome = readline("Informe o nome do personagem(max - 1000): ");
 
-                    $personagem->setNome(readline("Informe o nome do personagem: "));
-                    $personagem->setVelocidade(readline("Informe a velocidade do personagem: "));
-                    $personagem->setVida(readline("Informe a vida do personagem: "));
-                    $personagem->setDefesa(readline("Informe a defesa do personagem: "));
-                    $personagem->setDano(readline("Informe o dano do personagem: "));
+                    $velocidade = readline("Informe a velocidade do personagem(max - 1000): ");
+                    if($velocidade > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $vida = readline("Informe a vida do personagem (max - 1000): ");
+                    if($vida > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $defesa = readline("Informe a defesa do personagem (max - 1000): ");
+                    if($defesa > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $dano = readline("Informe o dano do personagem (max - 1000): ");
+                    if($dano > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $personagem = new PersonagemAgua($nome , $velocidade , $vida , $defesa , $dano);
 
                     $personagemDAO->inserir($personagem);
 
                     break;
 
                 case 2:
-                    $personagem = new PersonagemFogo();
 
-                    $personagem->setNome(readline("Informe o nome do personagem: "));
-                    $personagem->setVelocidade(readline("Informe a velocidade do personagem: "));
-                    $personagem->setVida(readline("Informe a vida do personagem: "));
-                    $personagem->setDefesa(readline("Informe a defesa do personagem: "));
-                    $personagem->setDano(readline("Informe o dano do personagem: "));
+
+                    $nome = readline("Informe o nome do personagem(max - 1000): ");
+
+                    $velocidade = readline("Informe a velocidade do personagem(max - 1000): ");
+                    if($velocidade > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $vida = readline("Informe a vida do personagem (max - 1000): ");
+                    if($vida > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $defesa = readline("Informe a defesa do personagem (max - 1000): ");
+                    if($defesa > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $dano = readline("Informe o dano do personagem (max - 1000): ");
+                    if($dano > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $personagem = new PersonagemFogo($nome , $velocidade , $vida , $defesa , $dano);
 
                     $personagemDAO->inserir($personagem);
 
                     break;
 
                 case 3:
-                    $personagem = new PersonagemPlanta();
+                   $nome = readline("Informe o nome do personagem(max - 1000): ");
 
-                    $personagem->setNome(readline("Informe o nome do personagem: "));
-                    $personagem->setVelocidade(readline("Informe a velocidade do personagem: "));
-                    $personagem->setVida(readline("Informe a vida do personagem: "));
-                    $personagem->setDefesa(readline("Informe a defesa do personagem: "));
-                    $personagem->setDano(readline("Informe o dano do personagem: "));
+                    $velocidade = readline("Informe a velocidade do personagem(max - 1000): ");
+                    if($velocidade > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $vida = readline("Informe a vida do personagem (max - 1000): ");
+                    if($vida > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $defesa = readline("Informe a defesa do personagem (max - 1000): ");
+                    if($defesa > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $dano = readline("Informe o dano do personagem (max - 1000): ");
+                    if($dano > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $personagem = new PersonagemPlanta($nome , $velocidade , $vida , $defesa , $dano);
 
                     $personagemDAO->inserir($personagem);
 
                     break;
 
                 case 4:
-                    $personagem = new PersonagemLuz();
+                    $nome = readline("Informe o nome do personagem(max - 1000): ");
 
-                    $personagem->setNome(readline("Informe o nome do personagem: "));
-                    $personagem->setVelocidade(readline("Informe a velocidade do personagem: "));
-                    $personagem->setVida(readline("Informe a vida do personagem: "));
-                    $personagem->setDefesa(readline("Informe a defesa do personagem: "));
-                    $personagem->setDano(readline("Informe o dano do personagem: "));
+                    $velocidade = readline("Informe a velocidade do personagem(max - 1000): ");
+                    if($velocidade > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $vida = readline("Informe a vida do personagem (max - 1000): ");
+                    if($vida > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $defesa = readline("Informe a defesa do personagem (max - 1000): ");
+                    if($defesa > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $dano = readline("Informe o dano do personagem (max - 1000): ");
+                    if($dano > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $personagem = new PersonagemLuz($nome , $velocidade , $vida , $defesa , $dano);
 
                     $personagemDAO->inserir($personagem);
 
                     break;
 
                 case 5:
-                    $personagem = new PersonagemSombra();
+                    $nome = readline("Informe o nome do personagem(max - 1000): ");
 
-                    $personagem->setNome(readline("Informe o nome do personagem: "));
-                    $personagem->setVelocidade(readline("Informe a velocidade do personagem: "));
-                    $personagem->setVida(readline("Informe a vida do personagem: "));
-                    $personagem->setDefesa(readline("Informe a defesa do personagem: "));
-                    $personagem->setDano(readline("Informe o dano do personagem: "));
+                    $velocidade = readline("Informe a velocidade do personagem(max - 1000): ");
+                    if($velocidade > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $vida = readline("Informe a vida do personagem (max - 1000): ");
+                    if($vida > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $defesa = readline("Informe a defesa do personagem (max - 1000): ");
+                    if($defesa > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $dano = readline("Informe o dano do personagem (max - 1000): ");
+                    if($dano > 1000){
+
+                        echo "\n\n o valor informado ultrapassa o limite.";
+                        break;
+                    }
+
+                    $personagem = new PersonagemSombra($nome , $velocidade , $vida , $defesa , $dano);
 
                     $personagemDAO->inserir($personagem);
 
@@ -147,14 +264,13 @@ do {
             $personagem = $personagemDAO->buscarId(($id));
 
             $personagem = $personagemDAO->buscarId($id);
-            if($personagem != null) {
-              
+            if ($personagem != null) {
+
                 $personagemDAO->excluir($id);
 
                 echo "Personagem excluído com sucesso!\n";
-            
             } else
-                echo "Personagem não econtrado!\n"; 
+                echo "Personagem não econtrado!\n";
 
             break;
 
@@ -166,13 +282,13 @@ do {
             $id = readline("Escolha o segundo personagem (id) : ");
             $p2 = $personagemDAO->buscarId($id);
 
-            if($p1 == null or $p2 == null){
+            if ($p1 == null or $p2 == null) {
                 echo "\n um id que não existe foi informado.\n";
                 break;
-            } elseif($p1 == $p2){
+            } elseif ($p1 == $p2) {
                 echo "\n um personagem não pode batalhar com ele mesmo.\n";
             }
-            
+
             echo "\npersonagem 1 -> " . $p1 . "\n";
 
             echo "\npersonagem 2 -> " . $p2 . "\n";
@@ -181,10 +297,10 @@ do {
 
             $continuar = true;
 
-            do{
+            do {
 
                 echo " \nvida:\n";
-                echo "\n" . $p1->getNome() . ": " . $p1->getVida() .  "|" ."" . $p2->getNome() . ": " . $p2->getVida() . "\n";
+                echo "\n" . $p1->getNome() . ": " . $p1->getVida() .  "|" . "" . $p2->getNome() . ": " . $p2->getVida() . "\n";
 
                 sleep(3);
 
@@ -192,18 +308,18 @@ do {
 
                 sleep(2);
 
-                $ataque = rand(1 , 10);
+                $ataque = rand(1, 10);
 
-                if($ataque >= 5){
+                if ($ataque >= 5) {
                     $p1->atacar($p2);
-                } else{
+                } else {
                     $p1->ataqueElemental($p2);
                 }
 
-                if($p2->getVida() <= 0){
+                if ($p2->getVida() <= 0) {
 
                     echo "\n " . $p1->getNome() . " venceu a batalha!";
-                    $continuar = false ;
+                    $continuar = false;
 
                     $personagemDAO->adicionarVitoria($p1->getId());
                     $personagemDAO->adicionarDerrota($p2->getId());
@@ -215,25 +331,24 @@ do {
 
                 sleep(2);
 
-                $ataque = rand(1 , 10);
+                $ataque = rand(1, 10);
 
-                if($ataque >= 5){
+                if ($ataque >= 5) {
                     $p2->atacar($p1);
-                } else{
+                } else {
                     $p2->ataqueElemental($p1);
                 }
 
-                if($p1->getVida() <= 0){
+                if ($p1->getVida() <= 0) {
 
                     echo "\n " . $p2->getNome() . " venceu a batalha!";
-                    $continuar = false ;
-                     $personagemDAO->adicionarVitoria($p2->getId());
+                    $continuar = false;
+                    $personagemDAO->adicionarVitoria($p2->getId());
                     $personagemDAO->adicionarDerrota($p1->getId());
                     break;
                 }
                 sleep(2);
-
-            } while($continuar);
+            } while ($continuar);
             break;
 
         case 0:
